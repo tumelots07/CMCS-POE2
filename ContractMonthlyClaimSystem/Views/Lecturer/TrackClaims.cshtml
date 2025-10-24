@@ -1,0 +1,39 @@
+﻿@model IEnumerable<ContractMonthlyClaimSystem.Models.Claim>
+
+<h2>Track Your Claims</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Hours</th>
+            <th>Rate</th>
+            <th>Total</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var claim in Model)
+        {
+            var overallStatus = "Pending";
+            if (claim.CoordinatorStatus == "Rejected" || claim.ManagerStatus == "Rejected")
+            {
+                overallStatus = "Rejected";
+            }
+            else if (claim.CoordinatorStatus == "Approved" && claim.ManagerStatus == "Approved")
+            {
+                overallStatus = "Approved";
+            }
+
+            <tr>
+                <td>@claim.DateSubmitted.ToShortDateString()</td>
+                <td>@claim.HoursWorked</td>
+                <td>@claim.HourlyRate</td>
+                <td>@(claim.HoursWorked* claim.HourlyRate)</td>
+                <td style="color:@(overallStatus == "Approved" ? "green" : overallStatus == "Rejected" ? "red" : "orange")">
+                    @overallStatus
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

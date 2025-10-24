@@ -1,0 +1,84 @@
+﻿@model ContractMonthlyClaimSystem.Models.Claim
+
+<h2>Submit Monthly Claim</h2>
+
+<form asp-action="SubmitClaim" enctype="multipart/form-data" method="post">
+    <label>Lecturer Name:</label>
+    <input asp-for="LecturerName" required /><br />
+
+    <label>Hours Worked:</label>
+    <input asp-for="HoursWorked" type="number" step="0.1" required /><br />
+
+    <label>Hourly Rate:</label>
+    <input asp-for="HourlyRate" type="number" step="0.01" required /><br />
+
+    <label>Notes:</label>
+    <textarea asp-for="Notes"></textarea><br />
+
+    <label>Upload Supporting Document:</label>
+    <input type="file" name="Document" /><br /><br />
+
+    <button type="submit">Submit Claim</button>
+</form>
+
+<p style="color:green">@ViewBag.Message</p>
+
+[HttpPost]
+[ValidateAntiForgeryToken]
+public IActionResult SubmitClaim(Claim claim, IFormFile Document)
+{
+    try
+    {
+        if (ModelState.IsValid)
+        {
+            claim.DateSubmitted = DateTime.Now;
+            claim.Status = "Pending";
+
+            // Handle file upload
+            if (Document != null && Document.Length > 0)
+            {
+                // Only allow certain file types
+                var allowedExtensions = new[] { ".pdf", ".docx", ".xlsx" };
+                var extension = Path.GetExtension(Document.FileName).ToLower();
+
+                if (!allowedExtensions.Contains(extension))
+                {
+                    ViewBag.Message = "File type not allowed. Only PDF, DOCX, XLSX are permitted.";
+                    return View(claim);
+                }
+
+                // Save file to wwwroot/uploads
+                var uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads");
+                if (!Directory.Exists(uploadsFolder))
+                    Directory.CreateDirectory(uploadsFolder);
+
+                var filePath = Path.Combine(uploadsFolder, Document.FileName);
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    Document.CopyTo(stream);
+                }
+
+                claim.DocumentPath = "/uploads/" + Document.FileName;
+            }
+
+            _context.Claims.Add(claim);
+            _context.SaveChanges();
+
+            ViewBag.Message = "Claim submitted successfully!";
+            return View(new Claim()); // Clear form
+        }
+
+        return View(claim);
+    }
+    catch (Exception ex)
+    {
+        // Optional: log the exception
+        ViewBag.Message = "An error occurred while submitting your claim. Please try again.";
+        return View(claim);
+    }
+    public IActionResult SubmitClaim()
+{
+    return View();
+}
+
+}

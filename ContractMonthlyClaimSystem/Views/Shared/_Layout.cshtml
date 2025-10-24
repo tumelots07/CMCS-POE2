@@ -1,0 +1,113 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ContractMonthlyClaimSystem</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ContractMonthlyClaimSystem.styles.css" asp-append-version="true" />
+
+    <style>
+        body {
+            background-color: #f0f8ff; /* Light blue page background */
+        }
+
+        /* Navbar styles */
+        .navbar {
+            background-color: #007bff; /* Blue navbar */
+        }
+
+        .navbar-brand, .nav-link {
+            color: #fff !important; /* White text */
+        }
+
+            .nav-link.active {
+                background-color: #87ceeb !important; /* Sky blue */
+                color: #000 !important; /* Keep text black for contrast */
+                border-radius: 5px;
+            }
+
+
+            .nav-link:hover {
+                background-color: #0056b3 !important; /* Darker blue on hover */
+                color: #fff !important;
+                border-radius: 5px;
+            }
+
+        /* Footer styling */
+        footer {
+            background-color: #007bff;
+            color: #fff;
+            padding: 10px 0;
+            text-align: center;
+        }
+
+        /* Table row colors */
+        .table-striped tbody tr:nth-of-type(odd) {
+            background-color: #e6f2ff;
+        }
+
+        .table-striped tbody tr:nth-of-type(even) {
+            background-color: #ffffff;
+        }
+
+        /* Buttons spacing */
+        .btn-sm {
+            margin-right: 3px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-dark mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">ContractMonthlyClaimSystem</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse">
+                    <ul class="navbar-nav me-auto mb-2 mb-sm-0">
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewData["ActiveTab"] as string == "Home" ? "active" : "")"
+                               asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewData["ActiveTab"] as string == "Submit" ? "active" : "")"
+                               asp-controller="Claims" asp-action="Create">Submit Claim</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewData["ActiveTab"] as string == "Coordinator" ? "active" : "")"
+                               asp-controller="Claims" asp-action="CoordinatorDashboard">Coordinator</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewData["ActiveTab"] as string == "Manager" ? "active" : "")"
+                               asp-controller="Claims" asp-action="ManagerDashboard">Manager</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewData["ActiveTab"] as string == "Privacy" ? "active" : "")"
+                               asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer>
+        &copy; 2025 - ContractMonthlyClaimSystem - <a class="text-white" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
